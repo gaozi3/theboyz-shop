@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZENERATION III · THE BOYZ 周边代购</title>
+<style>
+:root{--ink:#171820;--muted:#777986;--line:#e7e7ec;--paper:#f6f6f8;--accent:#7d78a8;--lav:#eeedf7;--warn:#f5e6d3;--warn-border:#e0c9a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+/* 前台样式 */
+header{background:#090a10;color:white;padding:22px max(5vw,20px) 26px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-60px;top:-140px;width:430px;height:430px;border:1px solid #77758e;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 70px #ffffff06}
+.brand{font-size:12px;letter-spacing:5px;color:#b9b7d1}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+h1{font-family:Georgia,serif;letter-spacing:3px;font-size:clamp(28px,5vw,48px);margin:13px 0 8px}
+.hero p{margin:0;color:#c7c6d2;font-size:13px;line-height:1.8}
+.pill{border:1px solid #77758e;border-radius:99px;padding:8px 13px;font-size:11px;letter-spacing:1px;color:#e6e4f4}
+nav{display:flex;gap:18px;align-items:center;margin-top:22px;font-size:12px;color:#d5d4df;flex-wrap:wrap}
+main{max-width:1240px;margin:0 auto;padding:26px 20px 70px}
+.notice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:22px}
+.notice h2{font-size:15px;margin:0 0 7px}
+.notice p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.notice-section{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #eee}
+.notice-section:last-child{margin:0;padding:0;border:0}
+.notice strong{color:var(--ink)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 16px}
+.toolbar h2{font-size:19px;margin:0}
+.toolbar small{color:var(--muted)}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:white;color:var(--ink)}
+#search{min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #20203410}
+.photo{background:#fff;aspect-ratio:1.18/1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+.photo img{width:100%;height:100%;object-fit:contain}
+.info{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.topline{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sku{font-size:11px;color:var(--muted);letter-spacing:1px}
+.name{font-size:16px;font-weight:650;margin:0}
+.en{font-size:10px;color:#999;letter-spacing:.7px}
+.desc{font-size:11px;color:var(--muted);line-height:1.6;min-height:34px}
+.price{display:flex;flex-direction:column;gap:3px;border-top:1px solid #f0f0f3;padding-top:10px;margin-top:auto;font-size:12px}
+.price-line{display:flex;justify-content:space-between;align-items:baseline}
+.base{color:#666}.fee{color:#666}
+.rmb{font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+.krw{font-size:10px;color:#92939c}
+.options{margin-top:4px}
+.options select{width:100%;font-size:12px}
+.qtyrow{display:flex;gap:8px;margin-top:5px}
+.qtyrow input{width:76px}
+.qtyrow button,.submit{border:0;border-radius:9px;background:#171820;color:white;padding:10px 14px;font-weight:600;cursor:pointer;flex:1}
+.qtyrow button:hover,.submit:hover{background:#45445a}
+.cart{position:fixed;right:18px;bottom:18px;z-index:5;background:#171820;color:white;border:0;border-radius:99px;padding:14px 18px;box-shadow:0 8px 25px #0003;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#11182788;z-index:10;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.panel{background:white;border-radius:16px;width:min(640px,100%);max-height:88vh;overflow:auto;padding:22px}
+.panel h2{margin:0 0 12px;font-size:20px}
+.panel p{font-size:12px;line-height:1.8;color:#555}
+.close{float:right;border:0;background:#f0f0f4;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px;gap:12px;flex-wrap:wrap}
+.cartline button{border:0;background:none;color:#a44;cursor:pointer}
+.cartline-fee{font-size:11px;color:#888;width:100%}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.form-full{grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#999;font-size:10px;letter-spacing:1px}
+.admin-entry{text-align:center;margin:20px 0}
+.admin-entry button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:12px}
+/* 后台样式 */
+#admin-section{display:none}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px}
+.head{background:#11121a;color:white;padding:26px;border-radius:16px;margin-bottom:18px}
+.head small{color:#b8b7c7;letter-spacing:2px}
+.head h1{margin:10px 0 5px;font-size:26px}
+.head p{margin:0;color:#c2c2cc;font-size:12px}
+.box{background:white;border:1px solid #e5e5eb;border-radius:14px;padding:18px;margin:14px 0}
+.box h2{font-size:16px;margin:0 0 14px}
+.pending-box{background:var(--warn);border:1px solid var(--warn-border)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#f6f5fa;border-radius:10px;padding:12px 16px;min-width:140px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:11px;color:#777}
+.filter-bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.filter-bar select{padding:6px 10px;font-size:12px;border-radius:6px;border:1px solid #ddd}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;white-space:nowrap}
+th{color:#777;font-weight:500}
+.muted{font-size:11px;color:#777;line-height:1.8}
+.order{border:1px solid #eee;border-radius:10px;padding:12px;margin:8px 0;font-size:12px}
+.order strong{font-size:13px}
+.order-actions{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#191a22;color:white;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px}
+.btn.light{background:#eeedf4;color:#343344}
+.btn.danger{background:#a33;color:white}
+.btn.small{padding:6px 10px;font-size:11px}
+.back-btn{margin-bottom:16px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr 1fr;gap:9px}
+ .info{padding:10px}
+ .name{font-size:14px}
+ .rmb{font-size:18px}
+ .photo{aspect-ratio:1/1}
+ .qtyrow{flex-wrap:wrap}
+ .qtyrow input{width:100%}
+ main{padding:18px 12px 80px}
+}
+
+/* 后台体验升级：移动适配、清晰层级、操作反馈 */
+#admin-section .wrap{max-width:1240px;padding:clamp(14px,3vw,32px)}
+#admin-section .head{box-shadow:0 12px 30px #16162212;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#admin-section .box{box-shadow:0 4px 18px #16162208;margin:16px 0;padding:clamp(14px,2vw,22px)}
+#admin-section .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+#admin-section .stat{min-width:0;border:1px solid #eceaf3;padding:15px;border-radius:12px}
+#admin-section .stat b{font-size:clamp(20px,2.5vw,26px);letter-spacing:-.4px}
+#admin-section .filter-bar input{flex:1;min-width:180px;padding:10px 12px;border:1px solid #dedee7;border-radius:8px;font:inherit;background:#fff}
+#admin-section .filter-bar select{padding:10px 12px;background:#fff}
+#admin-section .order{padding:16px;border-radius:12px;line-height:1.9;background:#fff;overflow-wrap:anywhere}
+#admin-section .order strong{color:#5f598c}
+#admin-section .order-actions{align-items:center}
+#admin-section .order-actions select{padding:9px;border:1px solid #ddd;border-radius:8px;background:white}
+#admin-section button,#admin-section select{transition:opacity .15s,transform .15s}
+#admin-section button:hover{opacity:.88}
+#admin-section button:active{transform:scale(.98)}
+#admin-section button:disabled{opacity:.55;cursor:wait}
+#admin-section .pending-box{border-radius:14px}
+#admin-section .tablewrap{border:1px solid #eee;border-radius:10px}
+#admin-section table{min-width:540px}
+#admin-section .admin-statusline{font-size:12px;color:#777;margin:8px 0 0}
+@media(max-width:640px){
+ #admin-section .wrap{padding:12px}
+ #admin-section .head{padding:20px}
+ #admin-section .box{padding:14px}
+ #admin-section .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin-section .stat{padding:12px}
+ #admin-section .filter-bar{align-items:stretch}
+ #admin-section .filter-bar span{width:100%}
+ #admin-section .filter-bar input,#admin-section .filter-bar select{width:100%;min-width:0}
+ #admin-section .order-actions button,#admin-section .order-actions select{min-height:40px}
+}
+
+
+.workflow-strip{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.flow-chip{display:flex;gap:10px;align-items:center;border:1px solid #e7e5ef;background:#faf9fc;border-radius:10px;padding:9px 13px;color:#555;cursor:pointer;font-size:12px}
+.flow-chip b{background:#e8e6f2;color:#5e5985;border-radius:20px;padding:2px 7px;font-size:11px}
+.flow-chip.active{border-color:#7d78a8;background:#eeedf7;color:#39354f}
+#admin-section .order{position:relative}
+#admin-section .order>strong{font-size:14px}
+#admin-section .order-actions{padding-top:10px;border-top:1px solid #f0eff4}
+#admin-section .order-actions select{max-width:180px}
+#admin-section .btn.danger{background:#fff0f0;color:#9b3636;border:1px solid #f2d6d6}
+#admin-section .admin-statusline{padding:8px 0;color:#6e6b84}
+
+</style></head><body>
+<!-- 前台选购页 -->
+<div id="shop-section">
+<header>
+<div class="brand">THE BOYZ · ZENERATION III</div>
+<div class="hero">
+<div>
+<h1>OFFICIAL MD<br>SELECT SHOP</h1>
+<p>THE BOYZ 2026 CONCERT · 周边代购选购页<br>线下现场代购 · 人民币结算 · 订单提交后由团长确认</p>
+</div>
+<div class="pill">CUSTOM SHOP / 2026</div>
+</div>
+<nav><span>商品目录</span><span>·</span><span>人民币结算</span><span>·</span><span>限购规则公开</span><span style="margin-left:auto"><a href="#notice" style="color:inherit">售前须知 ↓</a></span></nav>
+</header>
+<main>
+<section class="notice" id="notice">
+<h2>下单前请先阅读｜售前须知</h2>
+<div class="notice-section">
+<p>本次为韩国现场代购，订单提交不等于最终购买成功。商品以官方实际库存、现场购买结果及团长确认为准；随机款按官方随机规则发放，成员款 / 角色款请在下拉框选择。缺货、限购调整或代购失败，按「买不到 / 没抢到」条款全额退款；但已经买到的商品一律不支持退换，详见第二栏。</p>
+</div>
+<div class="notice-section">
+<p><strong>⚠️ 买到就不退不换（下单前请谨慎确认）</strong><br>
+代购周边属于现场一次性采购的特殊商品，一旦成功买到，不接受任何无理由退换。<br>
+下单前请自己确认：款式、角色 / 成员、数量、价格是否无误，选错款、临时不要、改变主意都不退。<br>
+官方出厂做工差异（走线、色差、轻微划痕）、包装运输压痕、官方原包装破损，均属正常情况，不视为质量问题，不退不换。<br>
+唯一例外是下方「买不到」条款：没买到才全额退。</p>
+</div>
+<div class="notice-section">
+<p><strong>💸 买不到 / 没抢到：全额退款</strong><br>
+现场排队没抢到、官方售罄、临时限购砍单、线上切单失败等非买家原因导致没买到，该商品金额全额退还（含代购服务费，不扣手续费）。<br>
+若整单都没买到，整单金额全额退回；多件订单里只缺其中一件，就只退那一件的钱。<br>
+退款方式：按你付款的原路退回（微信 / 支付宝），团长确认后 24 小时内处理。<br>
+已产生的国内快递费不在退款范围内（没发货则不产生）。<br>
+已收到货、非质量问题（颜色差异、包装压痕、官方做工）不在退款范围，可协助联系官方售后。</p>
+</div>
+<div class="notice-section">
+<p><strong>📮 国内邮费（河北 / 北京发出）</strong><br>
+回国后按实际重量结算，下单页面不收运费，商品金额 = 商品 + 代购服务费。<br>
+普通小件（小卡、挂件、钥匙扣、手幅，1kg 以内）非偏远参考约 6 元；参考价不是固定价。<br>
+多件叠加、娃娃多件、帽子、塔罗等超 1kg 的订单，续重按实际称重补差价。<br>
+应援棒体积大，非偏远参考 10–12 元。<br>
+新疆 / 西藏 / 内蒙古 / 青海 / 宁夏 / 海南等偏远地区按实际实收。<br>
+选择面交无需支付国内邮费；国际行李分摊与国内快递是两笔费用，分开计算。</p>
+</div>
+<div class="notice-section">
+<p><strong>🎁 官方满额赠卡（韩国官方活动，按官方规则）</strong><br>
+现场 MD 摊位：单笔满 5 万韩元 赠 9 款小卡中随机 1 张；满 45 万韩元 赠 9 款 1 套。<br>
+线上 Withmuu：同样满 5 万 / 45 万韩元档位，赠品数量有限、赠完即止。<br>
+赠品由官方按结算金额发放，团长会按下单顺序尽量帮拿，不保证每单都能拿到，赠品不折现、不单独加价。<br>
+应援棒不计入赠卡金额；多笔订单是否合并计算以官方现场规则为准。</p>
+</div>
+</section>
+<div class="toolbar">
+<div><h2>商品目录 <small id="count"></small></h2><small>韩元为官方参考标价；展示金额含代购服务费</small></div>
+<input id="search" placeholder="搜索商品编号 / 中文名称">
+</div>
+<div class="grid" id="products"></div>
+<div class="admin-entry">
+<button onclick="showAdminLogin()">团长入口</button>
+</div>
+</main>
+<button class="cart" onclick="openCart()">购物袋 <span id="cartCount">0</span></button>
+<!-- 购物车弹窗 -->
+<div class="modal" id="cartModal">
+<div class="panel">
+<button class="close" onclick="closeCart()">×</button>
+<h2>我的选购清单</h2>
+<div id="cartLines"></div>
+<div id="total" style="text-align:right;font-weight:700;padding:15px 0;font-size:14px"></div>
+<h2 style="font-size:15px;margin-top:12px">提交订单信息</h2>
+<div class="formgrid">
+<input id="buyerId" placeholder="买家ID（微博/小红书/微信昵称）">
+<input id="contact" placeholder="联系方式（微信/手机号）">
+<select id="delivery">
+<option value="">选择配送方式</option>
+<option value="mail">回国邮寄</option>
+<option value="meet">面交</option>
+</select>
+<input id="buyer" placeholder="收件称呼">
+<div class="form-full"><textarea id="address" placeholder="回国邮寄请填写完整收件地址；面交无需填写" rows="2"></textarea></div>
+<input id="note" class="form-full" placeholder="备注（可选）">
+</div>
+<button class="submit" onclick="submitOrder()">提交订单（等待团长确认）</button>
+<p>⚠️ 本页面仅为选单工具，不支持网页内直接支付。提交后请复制订单号微信转账给团长，由团长后台标记已付款。</p>
+</div>
+</div>
+<!-- 团长登录弹窗 -->
+<div class="modal" id="adminLoginModal">
+<div class="panel" style="max-width:360px">
+<button class="close" onclick="closeAdminLogin()">×</button>
+<h2>团长管理后台</h2>
+<p class="muted">仅团长本人使用，请输入管理口令</p>
+<input id="adminPwd" type="password" placeholder="管理口令" style="width:100%;margin:10px 0">
+<button class="btn" style="width:100%" onclick="adminLogin()">进入后台</button>
+</div>
+</div>
+</div>
+<!-- 后台管理页 -->
+<div id="admin-section">
+<div class="wrap">
+<div class="head">
+<small>PRIVATE · OWNER ONLY</small>
+<h1>订单与额度管理后台</h1>
+<p>⚠️ 所有订单跨设备实时同步；仅「已确认及以上状态」会计入总览统计和额度。</p>
+</div>
+<button class="btn light back-btn" onclick="backToShop()">← 返回前台选购页</button>
+<!-- 总览统计 -->
+<section class="box">
+<h2>总览统计（仅已确认订单）</h2>
+<div class="stats">
+<div class="stat"><b id="statOrderCount">0</b><span>已确认订单数</span></div>
+<div class="stat"><b id="statTotal">¥0</b><span>商品总金额</span></div>
+<div class="stat"><b id="statFee">¥0</b><span>代购费合计</span></div>
+<div class="stat"><b id="statBase">¥0</b><span>商品本金合计</span></div>
+<div class="stat" style="background:var(--warn)"><b id="statPending">0</b><span>待确认（不计入）</span></div>
+</div>
+</section>
+<!-- 待确认订单区 -->
+<section class="box pending-box">
+<h2>⏳ 待确认订单（确认后计入统计）</h2>
+<div id="pendingOrders"></div>
+</section>
+<!-- 全部订单 + 筛选 -->
+<section class="box">
+<h2>全部订单</h2>
+<div class="filter-bar">
+<input id="orderSearch" type="search" placeholder="搜索订单号 / 买家ID / 联系方式 / 商品 / 备注" oninput="renderAllOrders()">
+<span>按状态筛选：</span>
+<select id="statusFilter" onchange="renderAllOrders()">
+<option value="all">全部</option>
+<option value="待确认">待确认</option>
+<option value="已确认">已确认</option>
+<option value="已付款">已付款</option>
+<option value="已采购">已采购</option>
+<option value="已发货">已发货</option>
+<option value="已完成">已完成</option>
+<option value="已取消">已取消</option>
+</select>
+</div>
+<div class="workflow-strip" id="workflowStrip"></div>
+<div id="adminStatus" class="admin-statusline">订单列表已准备就绪</div>
+<div id="allOrders"></div>
+<button class="btn light" onclick="exportOrders()">导出完整CSV</button>
+<button class="btn light" onclick="loadAdminOrders()">刷新订单</button>
+</section>
+<!-- 额度台账 -->
+<section class="box">
+<h2>购买额度台账（仅已确认及以上）</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>商品(角色)</th><th>已售数量</th><th>总上限</th><th>剩余额度</th></tr></thead>
+<tbody id="quotaTable"></tbody>
+</table>
+</div>
+</section>
+<section class="box">
+<h2>代购售后参考</h2>
+<p class="muted">订单提交不等于采购成功；未买到全额退款（含代购费）。成功采购后非质量问题不支持退换。回国邮寄国内运费实收；面交仅本地。</p>
+</section>
+</div>
+</div>
+<script>
+// ========== 公共数据 ==========
+const members=[["SANGYEON", "李尚渊"], ["JACOB", "裴俊英"], ["YOUNGHOON", "金泳勋"], ["HYUNJAE", "李在贤"], ["JUYEON", "李柱延"], ["KEVIN", "文炯书"], ["Q", "池昌民"], ["SUNWOO", "金善旴"], ["ERIC", "孙英宰"]];
+const chars=[["SANGMEONGI", "桑萌吉"], ["COBTI", "科布提"], ["BBANGAJI", "胖阿吉"], ["GOMGOMI", "贡古米"], ["J", "J"], ["BBIN", "宾"], ["MU", "木木"], ["TTEONGUL", "腾古尔"], ["MERONGI", "梅龙吉"]];
+let products = [];
+let cart = [];
+let allOrders = [];
+let adminToken = '';
+// ========== 初始化：加载商品 ==========
+window.onload = async () => {
+  const res = await fetch('/api/products');
+  const data = await res.json();
+  products = data.products;
+  renderProducts();
+};
+// ========== 前台渲染商品 ==========
+function choiceOptions(p){
+ if(["09","10","12","13"].includes(p.id)) return `<div class="options"><select id="opt-${p.id}"><option value="">选择成员款</option>${members.map(m=>`<option value="${m[0]}">${m[1]}（${m[0]}）</option>`).join("")}</select></div>`;
+ if(["16"].includes(p.id)) return `<div class="options"><select id="opt-${p.id}"><option value="">选择角色</option>${chars.map(c=>`<option value="${c[0]}">${c[1]}（${c[0]}）</option>`).join("")}</select></div>`;
+ return `<div class="options"><select id="opt-${p.id}"><option value="默认款">默认 / 随机款（以官方规则为准）</option></select></div>`;
+}
+function renderProducts(){
+ const q=(document.getElementById('search').value||'').toLowerCase();
+ const filtered=products.filter(p=>(p.id+p.name+p.en).toLowerCase().includes(q));
+ document.getElementById('count').textContent=`（${filtered.length} 款）`;
+ document.getElementById('products').innerHTML=filtered.map(p=>{
+     return `<article class="card"><div class="photo"><img src="images/${p.id}.jpg" alt="${p.name}" loading="lazy"></div><div class="info">
+     <div class="topline"><span class="sku">NO. ${p.id}</span></div>
+     <h3 class="name">${p.name}</h3><div class="en">${p.en}</div>
+     <div class="desc">${p.desc}<br>材质：${p.material}</div>
+     <div class="price">
+        <div class="price-line"><span class="base">商品本体 ¥${p.base}</span><span class="krw">₩${p.krw.toLocaleString('en-US')}</span></div>
+        <div class="price-line"><span class="fee">＋ 代购费 ¥${p.fee}</span></div>
+        <div class="price-line"><span class="rmb">合计 ¥${p.total}</span></div>
+     </div>${choiceOptions(p)}
+     <div class="qtyrow"><input id="qty-${p.id}" type="number" min="1" max="3" value="1"><button onclick="addCart('${p.id}')">加入购物袋</button></div>
+     </div></article>`;
+ }).join('');
+}
+document.getElementById('search').addEventListener('input',renderProducts);
+// ========== 购物车 ==========
+function addCart(id){
+ const p=products.find(x=>x.id===id), opt=document.getElementById('opt-'+id).value, qty=Number(document.getElementById('qty-'+id).value);
+ if(!opt){alert('请先选择成员或角色款式。');return}
+ if(!Number.isInteger(qty)||qty<1||qty>3){alert('每人每款限购 3 个。');return}
+ const key=id+'|'+opt, old=cart.find(x=>x.key===key);
+ if(old){if(old.qty+qty>3){alert('每人每款限购 3 个。');return}old.qty+=qty}
+ else cart.push({key,id,opt,qty,name:p.name,price:p.total,fee:p.fee});
+ updateCartCount();
+}
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function openCart(){document.getElementById('cartModal').classList.add('open');drawCart()}
+function closeCart(){document.getElementById('cartModal').classList.remove('open')}
+function drawCart(){
+ if(!cart.length){document.getElementById('cartLines').innerHTML='<p>购物袋还是空的。</p>';document.getElementById('total').textContent='';updateCartCount();return;}
+ document.getElementById('cartLines').innerHTML=cart.map((x,i)=>`
+ <div class="cartline">
+  <span>NO.${x.id} ${x.name} · ${x.opt} × ${x.qty}</span>
+  <span>¥${(x.price*x.qty).toFixed(2)} <button onclick="removeCartItem(${i})">删除</button></span>
+  <span class="cartline-fee">其中代购费 ¥${(x.fee*x.qty).toFixed(2)}</span>
+ </div>`).join('');
+ const sum=cart.reduce((a,b)=>a+b.price*b.qty,0);
+ const feeSum=cart.reduce((a,b)=>a+b.fee*b.qty,0);
+ document.getElementById('total').innerHTML=`商品合计（已含代购费）：¥${sum.toFixed(2)}<br><span style="font-size:12px;color:#888;font-weight:normal">其中代购费合计 ¥${feeSum.toFixed(2)} | 国内运费回国后实收</span>`;
+ updateCartCount();
+}
+function removeCartItem(i){cart.splice(i,1);drawCart()}
+// ========== 提交订单 ==========
+async function submitOrder(){
+ if(!cart.length){alert('请先添加商品。');return}
+ const buyerId=document.getElementById('buyerId').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const buyer=document.getElementById('buyer').value.trim();
+ const delivery=document.getElementById('delivery').value;
+ const address=document.getElementById('address').value.trim();
+ const note=document.getElementById('note').value.trim();
+ if(!buyerId||!contact||!buyer||!delivery){alert('请完整填写买家ID、联系方式、收件称呼，选择配送方式');return;}
+ if(delivery==="mail" && !address){alert("配送方式选【回国邮寄】必须填写完整收件地址");return;}
+ const items = cart.map(x => ({ id:x.id, opt:x.opt, qty:x.qty, name:x.name }));
+ try {
+   const res = await fetch('/api/orders', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify({ buyerId, contact, buyer, delivery, address, note, items })
+   });
+   const data = await res.json();
+   if (data.success) {
+     alert('订单提交成功！\n订单号：'+data.orderNo+'\n请微信转账给团长确认。');
+     cart=[];updateCartCount();drawCart();closeCart();
+     // 清空表单
+     document.getElementById('buyerId').value='';
+     document.getElementById('contact').value='';
+     document.getElementById('buyer').value='';
+     document.getElementById('delivery').value='';
+     document.getElementById('address').value='';
+     document.getElementById('note').value='';
+   } else {
+     alert('提交失败：'+data.error);
+   }
+ } catch(e) {
+   alert('提交失败，请检查网络后重试');
+ }
+}
+// ========== 页面切换 ==========
+function showAdminLogin(){document.getElementById('adminLoginModal').classList.add('open')}
+function closeAdminLogin(){document.getElementById('adminLoginModal').classList.remove('open')}
+async function adminLogin(){
+ const pwd = document.getElementById('adminPwd').value;
+ try {
+   const res = await fetch('/api/admin/login', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify({ password: pwd })
+   });
+   if (res.ok) {
+     adminToken = pwd;
+     document.getElementById('adminLoginModal').classList.remove('open');
+     document.getElementById('shop-section').style.display='none';
+     document.getElementById('admin-section').style.display='block';
+     loadAdminOrders();
+   } else {
+     alert('口令错误');
+   }
+ } catch(e) {
+   alert('登录失败');
+ }
+}
+function backToShop(){
+ document.getElementById('admin-section').style.display='none';
+ document.getElementById('shop-section').style.display='block';
+}
+// ========== 后台订单功能 ==========
+async function loadAdminOrders(){
+ const statusEl=document.getElementById('adminStatus'); if(statusEl) statusEl.textContent='正在同步订单…';
+ try {
+   const res = await fetch('/api/admin/orders', {
+     headers: { Authorization: adminToken }
+   });
+   const data = await res.json();
+   allOrders = data.orders;
+   renderStats();
+   renderPendingOrders();
+   renderAllOrders();
+   renderQuota();
+   if(statusEl) statusEl.textContent='同步完成 · '+allOrders.length+' 笔订单 · '+new Date().toLocaleTimeString('zh-CN');
+ } catch(e) {
+   if(statusEl) statusEl.textContent='同步失败，请检查网络后重试';
+   alert('加载订单失败');
+ }
+}
+// 统计总览
+function renderStats(){
+ const valid = allOrders.filter(o => !['待确认','已取消'].includes(o.status));
+ const pending = allOrders.filter(o => o.status === '待确认');
+ 
+ const total = valid.reduce((a,b) => a + b.total, 0);
+ const fee = valid.reduce((a,b) => a + b.totalFee, 0);
+ const base = total - fee;
+ document.getElementById('statOrderCount').textContent = valid.length;
+ document.getElementById('statTotal').textContent = '¥' + total.toFixed(2);
+ document.getElementById('statFee').textContent = '¥' + fee.toFixed(2);
+ document.getElementById('statBase').textContent = '¥' + base.toFixed(2);
+ document.getElementById('statPending').textContent = pending.length;
+}
+// 待确认订单
+function renderPendingOrders(){
+ const pending = allOrders.filter(o => o.status === '待确认');
+ if (!pending.length) {
+   document.getElementById('pendingOrders').innerHTML = '<p class="muted">暂无待确认订单</p>';
+   return;
+ }
+ document.getElementById('pendingOrders').innerHTML = pending.map(o => orderCard(o, true)).join('');
+}
+// 全部订单 + 筛选
+function renderAllOrders(){
+ const filter = document.getElementById('statusFilter').value;
+ let list = allOrders;
+ const q = (document.getElementById('orderSearch')?.value || '').trim().toLowerCase();
+ const counts = ['待确认','已确认','已付款','已采购','已发货','已完成','已取消'].map(s=>({s,n:allOrders.filter(o=>o.status===s).length}));
+ const strip=document.getElementById('workflowStrip');
+ if(strip) strip.innerHTML=counts.map(x=>`<button class="flow-chip ${filter===x.s?'active':''}" onclick="document.getElementById('statusFilter').value='${x.s}';renderAllOrders()"><span>${x.s}</span><b>${x.n}</b></button>`).join('');
+ if (q) list = list.filter(o => [o.id,o.buyerId,o.contact,o.buyer,o.note,...(o.items||[]).map(i=>i.name+' '+i.opt+' '+i.id)].join(' ').toLowerCase().includes(q));
+ if (filter !== 'all') {
+   list = list.filter(o => o.status === filter);
+ }
+ if (!list.length) {
+   document.getElementById('allOrders').innerHTML = '<p class="muted">暂无订单</p>';
+   return;
+ }
+ document.getElementById('allOrders').innerHTML = list.map(o => orderCard(o, false)).join('');
+}
+// 订单卡片模板
+function orderCard(o, isPending){
+ const deliText = o.delivery === 'mail' ? '📦回国邮寄' : '🤝面交';
+ return `<div class="order">
+<strong>${o.id}</strong>｜${o.time}｜状态:<b>${o.status}</b>
+<br>ID:${o.buyerId}｜联系:${o.contact}｜收件称呼:${o.buyer}
+<br>配送:${deliText} ${o.delivery==='mail'?'地址：'+o.address:'(无需地址)'}
+<br>商品明细：
+<br>${o.items.map(i=>`・NO.${i.id} ${i.name}/${i.opt} ×${i.qty} = ¥${i.itemTotal.toFixed(2)}（含代购费¥${i.itemFee.toFixed(2)}）`).join('<br>')}
+<br><b>商品合计：¥${o.total.toFixed(2)}</b> ｜ 代购费合计：¥${o.totalFee.toFixed(2)}
+<br>备注:${o.note||"无"}
+<div class="order-actions">
+${isPending ? `<button class="btn small" onclick="confirmOrder('${o.id}')">确认订单（计入统计）</button>` : `
+<select onchange="changeStatus('${o.id}',this.value)">
+ <option value="待确认" ${o.status==='待确认'?'selected':''}>待确认</option>
+ <option value="已确认" ${o.status==='已确认'?'selected':''}>已确认</option>
+ <option value="已付款" ${o.status==='已付款'?'selected':''}>已付款</option>
+ <option value="已采购" ${o.status==='已采购'?'selected':''}>已采购</option>
+ <option value="已发货" ${o.status==='已发货'?'selected':''}>已发货</option>
+ <option value="已完成" ${o.status==='已完成'?'selected':''}>已完成</option>
+ <option value="已取消" ${o.status==='已取消'?'selected':''}>已取消</option>
+</select>`}
+<button class="btn danger small" onclick="deleteOrder('${o.id}')">删除订单</button>
+</div>
+</div>`;
+}
+// 确认订单
+async function confirmOrder(id){
+ if(!confirm('确认该订单？确认后会计入总览统计和额度。')) return;
+ try {
+   const res = await fetch(`/api/admin/orders/${id}/status`, {
+     method: 'PUT',
+     headers: { 'Content-Type': 'application/json', Authorization: adminToken },
+     body: JSON.stringify({ status: '已确认' })
+   });
+   if(!res.ok) throw new Error('更新失败');
+   loadAdminOrders();
+ } catch(e) {
+   alert('操作失败');
+ }
+}
+// 修改状态
+async function changeStatus(id, status){
+ try {
+   const res = await fetch(`/api/admin/orders/${id}/status`, {
+     method: 'PUT',
+     headers: { 'Content-Type': 'application/json', Authorization: adminToken },
+     body: JSON.stringify({ status })
+   });
+   if(!res.ok) throw new Error('更新失败');
+   loadAdminOrders();
+ } catch(e) {
+   alert('操作失败');
+ }
+}
+// 删除订单
+async function deleteOrder(id){
+ if(!confirm('确定删除该订单？删除后不可恢复。')) return;
+ try {
+   const res = await fetch(`/api/admin/orders/${id}`, {
+     method: 'DELETE',
+     headers: { Authorization: adminToken }
+   });
+   if(!res.ok) throw new Error('删除失败');
+   loadAdminOrders();
+ } catch(e) {
+   alert('删除失败');
+ }
+}
+// 额度台账
+function renderQuota(){
+ const valid = allOrders.filter(o => !['待确认','已取消'].includes(o.status));
+ let countMap = {};
+ valid.forEach(o => {
+   o.items.forEach(i => {
+     const key = i.id + '|' + i.opt;
+     countMap[key] = (countMap[key] || 0) + i.qty;
+   });
+ });
+ let html = '';
+ products.forEach(p => {
+   if (p.type === 'member') {
+     p.members.forEach(m => {
+       const key = p.id + '|' + m;
+       const sold = countMap[key] || 0;
+       const left = Math.max(0, p.stock - sold);
+       html += `<tr><td>${p.name} · ${m}</td><td>${sold}</td><td>${p.stock}</td><td>${left}</td></tr>`;
+     });
+   } else {
+     const key = p.id + '|默认款';
+     const sold = countMap[key] || 0;
+     const left = Math.max(0, p.stock - sold);
+     html += `<tr><td>${p.name}</td><td>${sold}</td><td>${p.stock}</td><td>${left}</td></tr>`;
+   }
+ });
+ document.getElementById('quotaTable').innerHTML = html;
+}
+// 导出CSV
+function exportOrders(){
+    const headers=["订单号","时间","买家ID","联系方式","收件称呼","配送方式","收件地址","商品明细","商品总金额","代购费总额","状态","备注"];
+    const rows=[headers];
+    allOrders.forEach(o=>{
+        rows.push([
+            o.id,o.time,o.buyerId,o.contact,o.buyer,
+            o.delivery==="mail"?"回国邮寄":"面交",
+            o.address,
+            o.items.map(it=>`${it.id}-${it.name}-${it.opt}×${it.qty}`).join(";"),
+            o.total.toFixed(2),
+            o.totalFee.toFixed(2),
+            o.status,
+            o.note
+        ])
+    })
+    let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');
+    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download="THE_BOYZ代购订单.csv";
+    a.click();
+}
+</script></body></html>
