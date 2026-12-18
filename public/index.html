@@ -324,7 +324,22 @@ window.onload = async () => {
   const data = await res.json();
   products = data.products;
   renderProducts();
+  await refreshLeft();
 };
+// ========== 额度（总额度 - 已被订单占用） ==========
+let leftMap = {};
+async function refreshLeft(){
+ try{
+   const res = await fetch('/api/stock', { cache:'no-store' });
+   const d = await res.json();
+   leftMap = d.stock || {};
+ }catch(e){ leftMap = {}; }
+}
+function leftOf(id, opt){
+ const row = leftMap[id+'|'+(opt||'默认款')];
+ if(!row) return 3;          // 拿不到数据时退回每款 3 个
+ return Number(row.left) || 0;
+}
 // ========== 前台渲染商品 ==========
 function choiceOptions(p){
  if(["09","10","12","13"].includes(p.id)) return `<div class="options"><select id="opt-${p.id}"><option value="">选择成员款</option>${members.map(m=>`<option value="${m[0]}">${m[1]}（${m[0]}）</option>`).join("")}</select></div>`;
@@ -356,7 +371,10 @@ function addCart(id){
  if(!opt){alert('请先选择成员或角色款式。');return}
  if(!Number.isInteger(qty)||qty<1||qty>3){alert('每人每款限购 3 个。');return}
  const key=id+'|'+opt, old=cart.find(x=>x.key===key);
- if(old){if(old.qty+qty>3){alert('每人每款限购 3 个。');return}old.qty+=qty}
+ const left = leftOf(id, opt);
+ if(left<=0){alert('「'+p.name+' / '+opt+'」额度已经接满，不能再加了。');return}
+ if(qty>Math.min(3,left)){alert('「'+p.name+' / '+opt+'」剩余额度只有 '+left+' 个。');return}
+ if(old){if(old.qty+qty>Math.min(3,left)){alert('「'+p.name+' / '+opt+'」剩余额度只有 '+left+' 个，每人每款最多 3 个。');return}old.qty+=qty}
  else cart.push({key,id,opt,qty,name:p.name,price:p.total,fee:p.fee});
  updateCartCount();
 }
@@ -388,6 +406,10 @@ async function submitOrder(){
  const note=document.getElementById('note').value.trim();
  if(!buyerId||!contact||!buyer||!delivery){alert('请完整填写买家ID、联系方式、收件称呼，选择配送方式');return;}
  if(delivery==="mail" && !address){alert("配送方式选【回国邮寄】必须填写完整收件地址");return;}
+ for(const x of cart){
+   const left = leftOf(x.id, x.opt);
+   if(x.qty > left){alert('「'+x.name+' / '+x.opt+'」剩余额度只有 '+left+' 个，请到购物袋减少数量后再提交。');return;}
+ }
  const items = cart.map(x => ({ id:x.id, opt:x.opt, qty:x.qty, name:x.name }));
  try {
    const res = await fetch('/api/orders', {
@@ -398,7 +420,7 @@ async function submitOrder(){
    const data = await res.json();
    if (data.success) {
      alert('订单提交成功！\n订单号：'+data.orderNo+'\n请微信转账给团长确认。');
-     cart=[];updateCartCount();drawCart();closeCart();
+     cart=[];updateCartCount();drawCart();closeCart();refreshLeft();
      // 清空表单
      document.getElementById('buyerId').value='';
      document.getElementById('contact').value='';
@@ -570,9 +592,9 @@ async function deleteOrder(id){
    alert('删除失败');
  }
 }
-// 额度台账
+// 额度台账（与下单校验一致：待确认也算占用额度，取消才释放）
 function renderQuota(){
- const valid = allOrders.filter(o => !['待确认','已取消'].includes(o.status));
+ const valid = allOrders.filter(o => !['已取消'].includes(o.status));
  let countMap = {};
  valid.forEach(o => {
    o.items.forEach(i => {
